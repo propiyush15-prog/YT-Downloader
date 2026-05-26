@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Downloader</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons Rounded -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="mesh-background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="material-icons-round logo-icon">download_for_offline</span>
+                <span class="brand-name">YTD PRO</span>
+            </div>
+            
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <span class="material-icons-round" id="theme-icon">light_mode</span>
+            </button>
+        </header>
+
+        <!-- Homepage Centered Hero Content -->
+        <main class="hero-section">
+            <h1 class="main-title">YouTube Video Downloader</h1>
+            <p class="subtitle">Paste a YouTube link below to download your favorite videos or audio directly to your Downloads folder in high-quality formats.</p>
+
+            <!-- Search / Input Bar -->
+            <div class="search-bar-container">
+                <div class="input-wrapper">
+                    <span class="material-icons-round input-icon">link</span>
+                    <input type="text" id="url-input" placeholder="Paste a YouTube URL here (e.g., https://youtube.com/watch?v=...)" autocomplete="off">
+                    
+                    <div class="input-actions">
+                        <button id="clear-btn" class="input-action-btn hide" tooltip="Clear">
+                            <span class="material-icons-round">close</span>
+                        </button>
+                        <button id="paste-btn" class="input-action-btn" tooltip="Paste">
+                            <span class="material-icons-round">content_paste</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <button id="get-video-btn" class="btn primary-btn">
+                    <span class="material-icons-round btn-icon" id="search-btn-icon">search</span>
+                    <span id="search-btn-text">Get Video</span>
+                </button>
+            </div>
+
+            <!-- Fetch Skeleton Loader (Shimmering) -->
+            <div id="skeleton-loader" class="skeleton-card hide">
+                <div class="skeleton-thumbnail"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-line title-line"></div>
+                    <div class="skeleton-line channel-line"></div>
+                    <div class="skeleton-row">
+                        <div class="skeleton-line format-line"></div>
+                        <div class="skeleton-line button-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Preview Card Section (Dynamically Populated) -->
+            <section id="preview-section" class="preview-card hide">
+                <div class="preview-thumbnail-wrapper">
+                    <img id="video-thumbnail" src="" alt="Video Thumbnail">
+                    <div id="video-duration" class="duration-badge">0:00</div>
+                </div>
+                
+                <div class="preview-details">
+                    <h2 id="video-title" class="video-title">Video Title</h2>
+                    
+                    <div class="channel-info">
+                        <span class="material-icons-round channel-icon">account_circle</span>
+                        <span id="video-author" class="channel-name">Channel Name</span>
+                        <span class="material-icons-round verified-badge">verified</span>
+                    </div>
+
+                    <div class="download-controls">
+                        <div class="select-wrapper">
+                            <select id="quality-select" aria-label="Select quality">
+                                <!-- Options will be appended dynamically -->
+                            </select>
+                            <span class="material-icons-round select-arrow">keyboard_arrow_down</span>
+                        </div>
+                        
+                        <button id="download-btn" class="btn primary-btn pulse-anim">
+                            <span class="material-icons-round btn-icon">download_for_offline</span>
+                            <span>Download</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Queue Panel -->
+            <section id="queue-section" class="queue-container hide">
+                <div class="queue-header">
+                    <div class="queue-title-wrapper">
+                        <span class="material-icons-round flex-icon">queue_play_next</span>
+                        <h3 class="queue-title">Download Queue</h3>
+                    </div>
+                    <button id="clear-queue-btn" class="btn text-btn">
+                        <span class="material-icons-round btn-icon">cleaning_services</span>
+                        <span>Clear Finished</span>
+                    </button>
+                </div>
+
+                <div id="queue-list" class="queue-list">
+                    <!-- Queue items will be appended here dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Elegant Floating Toast Overlay Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
